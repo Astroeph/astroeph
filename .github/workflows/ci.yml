@@ -19,9 +19,10 @@ jobs:
       fail-fast: false
       matrix:
         # Every push: Linux. Pull requests, main and manual runs: also
-        # Windows and macOS (aarch64), which cost 2x and 10x the minutes on
-        # a private repository.
-        os: ${{ fromJSON((github.event_name == 'pull_request' || github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && '["ubuntu-latest","windows-latest","macos-latest"]' || '["ubuntu-latest"]') }}
+        # Windows and macOS, which cost 2x and 10x the minutes on a private
+        # repository. GitHub often has no free Mac with an Apple chip: see
+        # apple-chip.yml.
+        os: ${{ fromJSON((github.event_name == 'pull_request' || github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch') && '["ubuntu-latest","windows-latest","macos-15-intel"]' || '["ubuntu-latest"]') }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5

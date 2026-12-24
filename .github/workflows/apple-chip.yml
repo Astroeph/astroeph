@@ -1,0 +1,15 @@
+name: Apple chip
+
+# Started by hand, before a release: the tests on a Mac with an Apple chip.
+# GitHub cancels it when none is free for half an hour; then start it again.
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test --features embedded
+      - run: cargo test --features embedded-long
