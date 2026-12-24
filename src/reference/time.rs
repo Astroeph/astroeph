@@ -549,7 +549,11 @@ impl Time {
                 let (midnight, fraction) = self.ut1_jd();
                 // To the microsecond, so 30 s does not read 29.9999999 s.
                 let s = (fraction * SECONDS_PER_DAY * 1e6).round() / 1e6;
-                civil(midnight, (s.floor() as i64).saturating_add(offset), s - s.floor())
+                civil(
+                    midnight,
+                    (s.floor() as i64).saturating_add(offset),
+                    s - s.floor(),
+                )
             }
             Err(e) => Err(e),
         }
