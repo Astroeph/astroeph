@@ -549,7 +549,7 @@ impl Time {
                 let (midnight, fraction) = self.ut1_jd();
                 // To the microsecond, so 30 s does not read 29.9999999 s.
                 let s = (fraction * SECONDS_PER_DAY * 1e6).round() / 1e6;
-                civil(midnight, s.floor() as i64 + offset, s - s.floor())
+                civil(midnight, (s.floor() as i64).saturating_add(offset), s - s.floor())
             }
             Err(e) => Err(e),
         }
@@ -717,6 +717,17 @@ fn utc_day_length(mjd0: f64) -> Result<f64> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_date_too_far_for_a_calendar_is_an_error() {
+        // Found by fuzzing: the zone offset overflowed the count of seconds.
+        for days in [1e14, -1e14, 5.7e250, -5.7e250] {
+            let t = Time::from_jd(TimeScale::TT, 85.3, days).unwrap();
+            for offset in [-24.0, 0.0, 24.0] {
+                assert!(t.to_local(offset).is_err());
+            }
+        }
+    }
 
     #[test]
     fn meeus_chapter7_examples() {
