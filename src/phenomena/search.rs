@@ -141,6 +141,11 @@ where
 /// Samples closer together than this are not split further, s.
 const SMALLEST_STEP: f64 = 1e-3;
 
+/// Most samples added between two regular ones. No built-in body needs more
+/// than 3 in 1850–2149; without an end, a series used millions of years
+/// outside its range could take minutes.
+const MOST_SPLITS: u32 = 200;
+
 /// The levels a [`Scan`] looks for in the values of a function.
 #[derive(Debug, Clone, Copy)]
 pub(crate) enum Levels {
@@ -207,6 +212,8 @@ pub(crate) struct Scan {
     tol: f64,
     /// The last three samples, `(x, value)`, newest last.
     last: [Option<(f64, f64)>; 3],
+    /// Samples added since the last regular one.
+    splits: u32,
     found: Vec<Crossing>,
 }
 
@@ -217,6 +224,7 @@ impl Scan {
             limit,
             tol,
             last: [None; 3],
+            splits: 0,
             found: Vec::new(),
         }
     }
@@ -226,14 +234,31 @@ impl Scan {
     where
         F: FnMut(f64) -> Result<f64>,
     {
+        self.splits = 0;
+        self.push_split(f, x, v)
+    }
+
+    /// [`Scan::push`] for regular and added samples.
+    fn push_split<F>(&mut self, f: &mut F, x: f64, v: f64) -> Result<()>
+    where
+        F: FnMut(f64) -> Result<f64>,
+    {
         while let Some((xa, va)) = self.last[2] {
             let (dx, dv) = (x - xa, self.levels.change(va, v));
             if dv.abs() <= self.limit || dx <= SMALLEST_STEP {
                 break;
             }
             let middle = xa + 0.5 * dx;
+            // Far from J2000 the times themselves are coarser than that.
+            if middle <= xa || middle >= x {
+                break;
+            }
+            self.splits += 1;
+            if self.splits > MOST_SPLITS {
+                return Err(Error::OutOfRange("too far away in time to search"));
+            }
             let vm = f(middle)?;
-            self.push(f, middle, vm)?;
+            self.push_split(f, middle, vm)?;
         }
         self.look(f, Some((x, v)))?;
         self.last = [self.last[1], self.last[2], Some((x, v))];
@@ -680,6 +705,20 @@ mod tests {
 
     /// A turning point just past a level, between two samples: found in the
     /// first step, the last one and any other; one just short of it is not.
+    /// Found by fuzzing: millions of years away the splitting never ended.
+    #[test]
+    fn scan_gives_up_on_a_function_it_cannot_follow() {
+        let noise = |x: f64| Ok(if x.to_bits() % 2 == 0 { 1.0 } else { -1.0 });
+        for start in [0.0, 1.09e14, 1e17] {
+            let end = start + 40.0 * DAY;
+            let found = scan(noise, start, end, DAY, Levels::Zero, 0.5, 1.0);
+            assert!(!matches!(found, Ok(f) if f.len() > 100), "{start}");
+        }
+        let steep = |x: f64| Ok(x - 1e6);
+        let found = scan(steep, 0.0, 40.0 * DAY, DAY, Levels::Zero, 0.5, 1.0);
+        assert!(matches!(found, Err(Error::OutOfRange(_))));
+    }
+
     #[test]
     fn scan_finds_both_sides_of_a_turning_point() {
         for turn in [0.3, 0.9, 7.5, 20.02, 39.1, 39.97] {
