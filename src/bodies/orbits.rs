@@ -205,9 +205,9 @@ pub fn elements_from_state(s: &State, mu_km3_s2: f64, et: f64) -> Result<Element
         true_anomaly_deg: n360(deg(nu)),
         mean_longitude_deg: n360(node_d + omega_d + deg(mean_anom)),
         mean_motion_deg_day: deg(n_rad_s) * DAY,
-        period_days: elliptic.then(|| TAU / n_rad_s / DAY),
+        period_days: elliptic.then_some(TAU / n_rad_s / DAY),
         perihelion_distance_au: q / AU_KM,
-        aphelion_distance_au: elliptic.then(|| a * (1.0 + e) / AU_KM),
+        aphelion_distance_au: elliptic.then_some(a * (1.0 + e) / AU_KM),
         perihelion_time_jd_tdb: 2_451_545.0 + tp_et / DAY,
     })
 }
