@@ -1,0 +1,13 @@
+# Large validation runs, by hand: see docs/TESTING.md, section 3.
+[package]
+name = "astroeph-validation"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[dependencies]
+astroeph = { path = "../.." }
+
+# Not part of the parent package.
+[workspace]
+members = ["."]

@@ -1,0 +1,5 @@
+# Same bytes on every OS: text files keep LF (hash files and test data are
+# compared byte for byte); data files are never touched.
+* text=auto eol=lf
+*.aeph binary
+*.bsp binary

@@ -1,0 +1,49 @@
+[package]
+name = "astroeph"
+version = "0.1.0"
+edition = "2024"
+authors = ["Laxman Adhikari"]
+rust-version = "1.85"
+description = "Clean-room, pure-Rust, thread-safe ephemeris engine: exact NASA JPL DE440/DE441 positions with no unsafe code and no C dependencies."
+# Also available under a commercial licence: see COMMERCIAL.md.
+license = "AGPL-3.0-only"
+readme = "README.md"
+homepage = "https://astroeph.com"
+repository = "https://github.com/Astroeph/astroeph"
+keywords = ["ephemeris", "astronomy", "jpl", "spk", "planets"]
+categories = ["science", "aerospace"]
+include = [
+    "NOTICE", "src/**", "data/de440_1850-2149ce.aeph", "data/de440_1600-2599ce.aeph", "Cargo.toml", "README.md", "LICENSE", "COMMERCIAL.md", "docs/GUIDE.md", "docs/BENCHMARKS.md", "docs/TESTING.md", "docs/ASTEROIDS.md", "docs/SOURCES.md", "docs/DATA_LICENSES.md", "CHANGELOG.md"]
+
+[features]
+default = ["std"]
+# File-system access (Engine::load_file). Without it, load kernels from bytes (e.g. in WASM).
+std = []
+# Built-in data: DE440 for 1850–2149 as a 0.4 MB .aeph file inside the
+# library (`Engine::load_built_in`), so an app needs no data file at all.
+embedded = []
+# Like `embedded`, but 1600–2599 (1.5 MB) instead of 1850–2149 (0.4 MB).
+embedded-long = []
+
+[[bin]]
+# Command-line tool: positions, houses, events (`aeph help`).
+name = "aeph"
+path = "src/bin/aeph/main.rs"
+required-features = ["std"]
+
+[dependencies]
+
+[dev-dependencies]
+
+[profile.release]
+debug = false
+
+# Reading the data files is very slow without optimisation. The checks of a
+# debug build stay on.
+[profile.test]
+opt-level = 2
+debug-assertions = true
+overflow-checks = true
+
+[package.metadata.docs.rs]
+features = ["embedded"]

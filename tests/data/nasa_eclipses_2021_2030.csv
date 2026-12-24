@@ -1,0 +1,47 @@
+# NASA GSFC eclipse decade tables 2021-2030 (F. Espenak): kind, date, TD of greatest eclipse,
+# type, magnitude (solar: eclipse magnitude; lunar: umbral magnitude). Retrieved 2026-12-12 from
+# eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html and LEdecade/LEdecade2021.html.
+solar,2021 Jun 10,10:43:06,Annular,0.943
+solar,2021 Dec 04,07:34:38,Total,1.037
+solar,2022 Apr 30,20:42:36,Partial,0.640
+solar,2022 Oct 25,11:01:19,Partial,0.862
+solar,2023 Apr 20,04:17:55,Hybrid,1.013
+solar,2023 Oct 14,18:00:40,Annular,0.952
+solar,2024 Apr 08,18:18:29,Total,1.057
+solar,2024 Oct 02,18:46:13,Annular,0.933
+solar,2025 Mar 29,10:48:36,Partial,0.938
+solar,2025 Sep 21,19:43:04,Partial,0.855
+solar,2026 Feb 17,12:13:05,Annular,0.963
+solar,2026 Aug 12,17:47:05,Total,1.039
+solar,2027 Feb 06,16:00:47,Annular,0.928
+solar,2027 Aug 02,10:07:49,Total,1.079
+solar,2028 Jan 26,15:08:58,Annular,0.921
+solar,2028 Jul 22,02:56:39,Total,1.056
+solar,2029 Jan 14,17:13:47,Partial,0.871
+solar,2029 Jun 12,04:06:13,Partial,0.458
+solar,2029 Jul 11,15:37:18,Partial,0.230
+solar,2029 Dec 05,15:03:57,Partial,0.891
+solar,2030 Jun 01,06:29:13,Annular,0.944
+solar,2030 Nov 25,06:51:37,Total,1.047
+lunar,2021 May 26,11:19:53,Total,1.009
+lunar,2021 Nov 19,09:04:06,Partial,0.974
+lunar,2022 May 16,04:12:42,Total,1.414
+lunar,2022 Nov 08,11:00:22,Total,1.359
+lunar,2023 May 05,17:24:05,Penumbral,-0.046
+lunar,2023 Oct 28,20:15:18,Partial,0.122
+lunar,2024 Mar 25,07:13:59,Penumbral,-0.132
+lunar,2024 Sep 18,02:45:25,Partial,0.085
+lunar,2025 Mar 14,06:59:56,Total,1.178
+lunar,2025 Sep 07,18:12:58,Total,1.362
+lunar,2026 Mar 03,11:34:52,Total,1.151
+lunar,2026 Aug 28,04:14:04,Partial,0.930
+lunar,2027 Feb 20,23:14:06,Penumbral,-0.057
+lunar,2027 Jul 18,16:04:09,Penumbral,-1.068
+lunar,2027 Aug 17,07:14:59,Penumbral,-0.525
+lunar,2028 Jan 12,04:14:13,Partial,0.066
+lunar,2028 Jul 06,18:20:57,Partial,0.389
+lunar,2028 Dec 31,16:53:15,Total,1.246
+lunar,2029 Jun 26,03:23:22,Total,1.844
+lunar,2029 Dec 20,22:43:12,Total,1.117
+lunar,2030 Jun 15,18:34:34,Partial,0.502
+lunar,2030 Dec 09,22:28:51,Penumbral,-0.163

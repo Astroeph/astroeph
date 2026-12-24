@@ -1,0 +1,10 @@
+target/
+/data/*
+!/data/de440_1850-2149ce.aeph
+!/data/de440_1600-2599ce.aeph
+/dist/
+Cargo.lock
+/fuzz/target/
+/fuzz/corpus/
+/fuzz/artifacts/
+/fuzz/coverage/

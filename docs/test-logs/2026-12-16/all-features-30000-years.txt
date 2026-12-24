@@ -1,0 +1,37 @@
+time 511 s
+feature                                           calls both-er  1-err  panic    NaN  count  discr  max .aeph-NASA at
+Gauquelin sector                                1585592  253407      0      0      0      0      0      3.351e-7 12234 BCE
+Moon 27-part ingresses (30 d)                      1520       0      0      0      0      0      0      6.104e-5 s 10999 BCE
+Moon node crossings (1 yr)                         1520       0      0      0      0      0      0      7.324e-4 s 16742 CE
+Moon perigee/apogee (1 yr)                         1520       0      0      0      0      0      0      8.545e-4 s 10739 BCE
+Odeh crescent at instant                        1585592       0      0      0      0      0      0      1.239e-7 4689 CE
+apparent longitudes (sidereal)                  1585592       0      0      0      0      0      0      1.374e-8° 5867 CE
+aspects Sun–Mars 0/90/180 (1 yr)                   1520       0      0      0      0      0      0      9.384e-4 s 3282 CE
+ayanamsha                                       1585592       0      0      0      0      0      0       0.000e0° 4713 BCE
+crescent visibility (Yallop)                       1520       0      0      0      0      0      0      6.418e-9 8202 CE
+fixed star longitude                            1585592       0      0      0      0      0      0     4.439e-10° 4828 BCE
+heliacal events Venus (1 yr)                       1520       0      0      0      0      0      0      6.104e-5 s 15982 CE
+heliacal physical Sirius (1 yr)                    1520       0      0      0      0      0      0      3.052e-5 s 7182 CE
+heliocentric crossings (1 yr)                      1520       0      0      0      0      0      0      4.883e-4 s 13762 CE
+horizontal (alt/az)                             1585592       0      0      0      0      0      0      2.130e-6° 410 CE
+house position                                  1585592   44404      0      0      0      0      0      3.101e-8 6740 CE
+houses (21 systems, any place)                  1585592   30625      0      0      0      0      0       0.000e0° 4713 BCE
+houses sidereal                                 1585592   30625      0      0      0      0      0       0.000e0° 4713 BCE
+hypothetical (Uranian, Transpluto)              1585592       0      0      0      0      0      0     7.662e-11° 2384 BCE
+latitude extremes (1 yr)                           1520       0      0      0      0      0      0       5.091e0 s 8662 CE
+local lunar eclipses (1 yr)                        1520       0      0      0      0      0      0      5.493e-4 s 2799 BCE
+local solar eclipses (1 yr)                        1520       0      0      0      0      0      0      8.545e-4 s 16882 CE
+lunar eclipses (1 yr)                              1520       0      0      0      0      0      0      5.493e-4 s 2799 BCE
+lunar points (nodes, Lilith)                    6342368       0      0      0      0      0      0      2.215e-7° 11745 BCE
+moon phases (1 yr)                                 1520       0      0      0      0      0      0      6.104e-5 s 12999 BCE
+next sunrise / moonset                             1520       0      0      0      0      0      0      6.104e-5 s 12379 BCE
+nodes & apsides                                 1585592       0      0      0      0      0      0      2.853e-2° 11209 BCE
+occultations of Regulus, local (1 yr)              1520       0      0      0      0      0      0      5.493e-4 s 3619 BCE
+occultations of planets (1 yr)                     1520       0      0      0      0      0      0      7.324e-4 s 13159 BCE
+rise/set/transits Sun+Moon (30 d)                  1520       0      0      0      0      0      0      5.066e-3 s 8639 BCE
+seasons (1 yr)                                     1520       0      0      0      0      0      0      6.714e-4 s 10999 BCE
+sign ingresses, all planets (1 yr)                 1520       0      0      0      0      0      0      9.039e-2 s 16822 CE
+solar eclipses (1 yr)                              1520       0      0      0      0      0      0      9.308e-4 s 4402 CE
+stations / retrogrades (1 yr)                      1520       0      0      0      0      0      0       1.754e0 s 10502 CE
+twilight (30 d)                                    1520       0      0      0      0      0      0      6.104e-5 s 12199 BCE
+visibility (phase, magnitude)                   1585592       0      0      0      0      0      0      2.310e-8 12569 BCE

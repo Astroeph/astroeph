@@ -1,0 +1,12 @@
+time 133 s
+phase: elongation residual (°)           worst 5.500e-8 (at jd -2891417, 150342 checks)
+lunation length (d), max                 worst 2.985e1 (at jd -2971772, 34547 checks)
+season: Sun longitude residual (°)       worst 4.128e-9 (at jd -2858548, 12156 checks)
+solar eclipse to new moon (d)            worst 1.307e-2 (at jd 7741007, 7224 checks)
+lunar eclipse to full moon (d)           worst 1.313e-2 (at jd -2752622, 7323 checks)
+ingress: longitude residual (°)          worst 6.420e-8 (at jd -2895070, 102364 checks)
+transit: hour-angle residual (°)         worst 4.066e-5 (at jd 205899, 119473 checks)
+rise/set: altitude residual (°)          worst 3.771e-5 (at jd 2353572, 119495 checks)
+calendar round trips (days × 3)          worst 0.000e0 (at jd 5779379, 20 checks)
+thread safety: 154969 shared-engine results compared, 0 differ from single-thread
+problems: 0

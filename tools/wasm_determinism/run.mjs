@@ -1,0 +1,12 @@
+import { readFileSync, writeFileSync } from "node:fs";
+const [wasmPath, aephPath, outPath] = process.argv.slice(2);
+const { instance } = await WebAssembly.instantiate(readFileSync(wasmPath), {});
+const { memory, alloc, run } = instance.exports;
+const data = readFileSync(aephPath);
+const p = alloc(data.length);
+new Uint8Array(memory.buffer, p, data.length).set(data);
+const r = run(p, data.length);
+const n = new Float64Array(memory.buffer, r, 1)[0];
+const vals = new Float64Array(memory.buffer, r + 8, n);
+writeFileSync(outPath, Buffer.from(vals.buffer, vals.byteOffset, vals.byteLength));
+console.log(`wasm: ${n} values`);

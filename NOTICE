@@ -1,0 +1,63 @@
+AstroEph
+Author: Laxman Adhikari
+Copyright (c) 2026 Laxman Adhikari
+Licensed under the GNU Affero General Public License, version 3 only (LICENSE),
+or under a separate written commercial licence (COMMERCIAL.md).
+
+This software is a clean-room implementation written from public documents.
+It contains no code from Swiss Ephemeris, SOFA, ERFA or any other ephemeris
+software, and its source uses no third-party code libraries. The compiled
+packages contain parts of the Rust standard library: see the file
+THIRD_PARTY_NOTICES.txt in them.
+
+AstroEph is not affiliated with or endorsed by NASA, JPL, Caltech, the IERS,
+the IAU or any other source named below.
+
+It includes or is derived from the following data, used with thanks.
+Anyone redistributing this software (or an app that bundles it) should keep
+this notice.
+
+PLANETARY EPHEMERIS (all .aeph files)
+  Derived from the JPL Development Ephemerides DE440 and DE441, NASA Jet
+  Propulsion Laboratory, California Institute of Technology.
+  R. S. Park, W. M. Folkner, J. G. Williams, D. H. Boggs, "The JPL Planetary
+  and Lunar Ephemerides DE440 and DE441", Astronomical Journal 161:105
+  (2021), doi:10.3847/1538-3881/abd414.
+  Distributed by NASA's Navigation and Ancillary Information Facility (NAIF).
+
+EARTH ORIENTATION, NUTATION, DELTA T, LEAP SECONDS
+  International Earth Rotation and Reference Systems Service (IERS):
+  IERS Conventions (2010), G. Petit & B. Luzum (eds.), IERS Technical Note 36;
+  IERS EOP 20 C04 series; IERS Bulletin C.
+  Historical Delta T: F. Espenak & J. Meeus, Five Millennium Canon of Solar
+  Eclipses, NASA/TP-2006-214141 (2006).
+
+STAR CATALOGUES
+  This software uses the VizieR catalogue access tool, CDS, Strasbourg,
+  France (doi:10.26093/cds/vizier). The original description of the VizieR
+  service was published in F. Ochsenbein, P. Bauer, J. Marcout, A&AS 143, 23
+  (2000).
+  - W. Fricke, H. Schwan, T. Lederle et al., Fifth Fundamental Catalogue
+    (FK5), Part I, Veroeff. Astron. Rechen-Inst. Heidelberg 32 (1988)
+    (VizieR I/149A).
+  - W. Fricke, H. Schwan, T. Corbin et al., Fifth Fundamental Catalogue
+    (FK5), Part II, Veroeff. Astron. Rechen-Inst. Heidelberg 33 (1991)
+    (VizieR I/175).
+  - L. Boss, Preliminary General Catalogue of 6188 Stars for the Epoch 1900,
+    Carnegie Institution of Washington, Publication 115 (1910).
+  Constellation boundaries: E. Delporte, Delimitation scientifique des
+  constellations (Cambridge 1930); N. G. Roman, PASP 99, 695 (1987)
+  (VizieR VI/42).
+  Star names: IAU Working Group on Star Names (WGSN), IAU Catalog of Star
+  Names, International Astronomical Union (CC BY 4.0).
+
+TEST REFERENCE DATA (tests only, not in the library)
+  NASA/JPL Horizons system and Small-Body Database (Solar System Dynamics
+  Group, JPL); F. Espenak, NASA GSFC eclipse tables; Transit Predictions by
+  Fred Espenak, NASA/GSFC; M. Sh. Odeh,
+  Experimental Astronomy 18 (2004) 39-64, Table VI.
+
+FORMULAS AND METHODS
+  Every formula is cited, with what it is used for, in docs/SOURCES.md
+  (IAU resolutions, IERS Conventions, Meeus, Yallop, Odeh, Schaefer,
+  Bowell, Souami & Souchay, Burgess, and others).

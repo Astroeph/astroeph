@@ -1,0 +1,16 @@
+[package]
+name = "wasm_determinism"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+astroeph = { path = "../.." }
+
+[profile.release]
+debug = false
+
+[workspace]

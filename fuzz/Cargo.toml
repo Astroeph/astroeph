@@ -1,0 +1,44 @@
+[package]
+name = "astroeph-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+astroeph = { path = "..", features = ["embedded"] }
+
+# Not part of the parent package.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "kernel_bytes"
+path = "fuzz_targets/kernel_bytes.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "numeric_api"
+path = "fuzz_targets/numeric_api.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "aeph_decoder"
+path = "fuzz_targets/aeph_decoder.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "engine_api"
+path = "fuzz_targets/engine_api.rs"
+test = false
+doc = false
+bench = false

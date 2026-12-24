@@ -1,0 +1,14 @@
+days compared: 11100032 (apparent on 370001), outside both files: 8, time 56 s
+body         geom mas         when   apparent mas         when
+Sun            0.0131      144 BCE         0.0115    12159 BCE
+Moon           0.0002    13165 BCE         0.0001      7558 CE
+Mercury        0.0401     17113 CE         0.0352    13128 BCE
+Venus          0.0607     15205 CE         0.0541     17182 CE
+Mars           0.0530      1705 CE         0.0429      7182 CE
+Jupiter        0.0469    10270 BCE         0.0423      5630 CE
+Saturn         0.0449     7018 BCE         0.0423      1066 CE
+Uranus         0.0521     6023 BCE         0.0535      477 BCE
+Neptune        0.0525     15062 CE         0.0472     11071 CE
+Pluto          0.0514      8699 CE         0.0415      485 BCE
+Moon distance worst 0.00 m (7933 CE); Earth barycentric worst 10.7 m (252 BCE)
+mismatches (one file answers, the other not): 0
